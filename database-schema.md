@@ -73,6 +73,7 @@ v                                v
 |    created_at     |
 |    updated_at     |
 +-------------------+
+
 # ۳. جداول (Tables)
 
 در این بخش، ساختار دقیق هر جدول شامل نام فیلد، نوع داده و محدودیت‌ها (Constraints) ارائه شده است.
@@ -221,3 +222,4 @@ bigint product_id FK
 int quantity
 numeric unit_price
 }
+
