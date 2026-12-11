@@ -151,7 +151,7 @@ CREATE UNIQUE INDEX idx_customers_email ON customers(email);
 CREATE INDEX idx_products_category ON products(category_id);
 CREATE INDEX idx_orders_status ON orders(status);
 CREATE UNIQUE INDEX idx_order_items_unique ON order_items(order_id, product_id);
-
+**
 
 
 ## ۶. نرمال‌سازی (Normalization)
