@@ -222,4 +222,8 @@ bigint product_id FK
 int quantity
 numeric unit_price
 }
-
+```mermaid
+erDiagram
+    users ||--o{ categories : "creates"
+    customers ||--o{ orders : "places"
+    ... (بقیه کدها)
