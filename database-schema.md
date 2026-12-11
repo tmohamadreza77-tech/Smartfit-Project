@@ -111,3 +111,39 @@
 | `product_id` | `BIGINT` | FOREIGN KEY (products.id) | محصول خریداری شده |
 | `quantity` | `INTEGER` | NOT NULL, CHECK (>0) | تعداد کالا |
 | `unit_price` | `NUMERIC(12,2)` | NOT NULL | قیمت محصول در زمان خرید |
+## ۴. روابط (Relationships)
+
+### ۴.۱. روابط یک به چند (One-to-Many)
+| جدول والد (۱) | جدول فرزند (N) | کلید خارجی | توضیح |
+|:---|:---|:---|:---|
+| `users` | `categories` | `categories.created_by` | هر مدیر چندین دسته ایجاد می‌کند |
+| `users` | `products` | `products.created_by` | هر مدیر چندین محصول ثبت می‌کند |
+| `categories` | `products` | `products.category_id` | هر دسته شامل چندین محصول است |
+| `customers` | `orders` | `orders.customer_id` | هر مشتری چندین سفارش دارد |
+| `orders` | `order_items` | `order_items.order_id` | هر سفارش شامل چندین قلم است |
+| `products` | `order_items` | `order_items.product_id` | هر محصول می‌تواند در چندین سفارش باشد |
+
+### ۴.۲. روابط چند به چند (Many-to-Many)
+رابطه بین **`orders`** و **`products`** به صورت منطقی چند به چند است، اما برای حفظ کارایی و ثبت جزئیات (مانند قیمت لحظه‌ای)، در جدول واسط **`order_items`** پیاده‌سازی شده است.
+
+
+
+## ۵. ایندکس‌ها (Indexes)
+
+### ۵.۱. کلیدهای اصلی (Primary Keys)
+تمام جداول دارای کلید اصلی از نوع `BIGINT` و `AUTO_INCREMENT` هستند.
+
+### ۵.۲. کلیدهای خارجی (Foreign Keys)
+تمامی فیلدهای رابطه‌ای در جداول فرزند ایندکس شده‌اند تا سرعت `JOIN` افزایش یابد.
+
+### ۵.۳. ایندکس‌های اضافی (Additional Indexes)
+| جدول | فیلد | نوع ایندکس | دلیل |
+|:---|:---|:---|:---|
+| `users` | `email` | `UNIQUE` | سرعت در ورود و یکتایی |
+| `customers` | `email` | `UNIQUE` | سرعت در ورود مشتری |
+| `customers` | `phone` | `B-Tree` | جست‌وجوی سریع با شماره تماس |
+| `products` | `name` | `B-Tree` | جست‌وجوی نام محصول |
+| `products` | `is_active` | `B-Tree` | فیلتر سریع محصولات |
+| `orders` | `status` | `B-Tree` | مدیریت وضعیت سفارش‌ها |
+| `order_items` | `(order_id, product_id)`| `Composite` | جلوگیری از تکرار محصول در یک سفارش |
+```sql
