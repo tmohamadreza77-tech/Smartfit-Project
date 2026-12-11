@@ -19,12 +19,59 @@
 - قابلیت اطمینان بالا در تراکنش‌های مالی (سفارش‌ها).
 - پشتیبانی عالی از روابط پیچیده (Relational Integrity).
 - عملکرد بالا در مدیریت حجم بالای داده‌های کاربران و محصولات.
+## ۲.۲. نمای کلی و ERD
 
-## ۲.۲. نمای کلی (ERD)
-*(توصیه مهندسی: برای نمایش گرافیکی این بخش، از تصویر طراحی شده در پوشه docs/images استفاده کنید)*
+### الف) مدل اصلی (ERD متنی)
+```text
++-------------------+          +----------------------+
+|       users       |          |      customers       |
++-------------------+          +----------------------+
+| PK id             |          | PK id                |
+|    full_name      |          |    full_name         |
+|    email (UQ)     |          |    email (UQ)        |
+|    password_hash  |          |    phone             |
+|    role           |          |    password_hash     |
+|    is_active      |          |    is_active         |
+|    created_at     |          |    created_at        |
+|    updated_at     |          |    updated_at        |
++-------------------+          +----------------------+
+| 1                              | 1
+|                                |
+| N                              | N
+v                                v
++-------------------+          +----------------------+
+|    categories     |          |        orders        |
++-------------------+          +----------------------+
+| PK id             |          | PK id                |
+|    name           |          | FK customer_id ------+--> customers.id
+|    description    |          |    status            |
+| FK created_by ----+--> users.id | total_amount      |
+|    is_active      |          |    shipping_address  |
+|    created_at     |          |    created_at        |
+|    updated_at     |          |    updated_at        |
++-------------------+          +----------------------+
+| 1                              | 1
+|                                |
+| N                              | N
+v                                v
++-------------------+          +----------------------+
+|     products      |          |     order_items      |
++-------------------+          +----------------------+
+| PK id             |          | PK id                |
+| FK category_id ---+--> categories.id | FK order_id --+--> orders.id
+|    name           |          | FK product_id -------+--> products.id
+|    description    |          |    quantity          |
+|    price          |          |    unit_price        |
+|    stock_quantity |          |    created_at        |
+|    image_url      |          +----------------------+
+|    is_active      |
+| FK created_by ----+--> users.id
+|    created_at     |
+|    updated_at     |
++-------------------+
+
 
 ---
-
 # ۳. جداول (Tables)
 
 ## ۳.۱. جدول `users` (مدیران سیستم)
