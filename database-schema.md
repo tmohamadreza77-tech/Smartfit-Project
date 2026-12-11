@@ -126,8 +126,6 @@
 ### ۴.۲. روابط چند به چند (Many-to-Many)
 رابطه بین **`orders`** و **`products`** به صورت منطقی چند به چند است، اما برای حفظ کارایی و ثبت جزئیات (مانند قیمت لحظه‌ای)، در جدول واسط **`order_items`** پیاده‌سازی شده است.
 
-
-
 ## ۵. ایندکس‌ها (Indexes)
 
 ### ۵.۱. کلیدهای اصلی (Primary Keys)
@@ -147,4 +145,9 @@
 | `orders` | `status` | `B-Tree` | مدیریت وضعیت سفارش‌ها |
 | `order_items` | `(order_id, product_id)`| `Composite` | جلوگیری از تکرار محصول در یک سفارش |
 ```sql
-
+-- نمونه دستورات ایجاد ایندکس‌ها
+CREATE UNIQUE INDEX idx_users_email ON users(email);
+CREATE UNIQUE INDEX idx_customers_email ON customers(email);
+CREATE INDEX idx_products_category ON products(category_id);
+CREATE INDEX idx_orders_status ON orders(status);
+CREATE UNIQUE INDEX idx_order_items_unique ON order_items(order_id, product_id);
