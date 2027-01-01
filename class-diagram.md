@@ -1,6 +1,7 @@
 Class Diagram Specification (SmartFit Platform)
 
 ۱. مقدمه (Introduction)
+
 در این بخش، ساختار شیءگرای سیستم SmartFit شامل کلاس‌های اصلی، ویژگی‌ها (Attributes) و روابط میان آن‌ها (Relationships) تعریف شده است. این مدل نشان‌دهنده نحوه تعامل داده‌ها در پلتفرم برای مدیریت برنامه‌های ورزشی و فرآیند خرید است.
 
 ۲. کلاس‌ها (Classes)
