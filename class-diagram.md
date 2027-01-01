@@ -67,10 +67,11 @@ Class Diagram Specification (SmartFit Platform)
 --------------------------------------------------
 ۳. روابط (Relationships)
 --------------------------------------------------
-نوع رابطه | کلاس‌ها | نوع رابطه (Multiplicity)
---------------------------------------------------
+| نوع رابطه | کلاس‌ها | نوع رابطه (Multiplicity) |
+| :--- | :--- | :--- |
 | Association | Category ↔ Program | یک دسته‌بندی دارای چندین برنامه است (1 to Many) |
 | Composition | Order ↔ OrderItem | یک سفارش شامل چندین آیتم است (1 to Many) |
 | Association | Customer ↔ Order | یک مشتری می‌تواند چندین سفارش داشته باشد (1 to Many) |
 | Association | OrderItem ↔ Program | هر آیتم سفارش مربوط به یک برنامه است (Many to 1) |
 | Generalization | Admin ↔ User | ادمین یک نوع از کاربر است (Is-a relationship) |
+
